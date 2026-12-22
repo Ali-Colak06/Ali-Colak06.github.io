@@ -1,7 +1,7 @@
 {
   "type": "document",
   "name": "Portfolio - GitHub Pages rebuild",
-  "description": "Rebuild main after published V0 singleton changes. Add a repository-scoped Actions-write GitHub token in the remote Authorization header before enabling.",
+  "description": "Rebuild main after published singleton or project changes. Add a repository-scoped Actions-write GitHub token in the remote Authorization header before enabling.",
   "url": "https://api.github.com/repos/Ali-Colak06/Ali-Colak06.github.io/actions/workflows/deploy-pages.yml/dispatches",
   "dataset": "production",
   "apiVersion": "v2026-09-01",
@@ -17,7 +17,7 @@
   },
   "rule": {
     "on": ["create", "update", "delete"],
-    "filter": "(before()._id in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"] && before()._type in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"]) || (after()._id in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"] && after()._type in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"])",
+    "filter": "(before()._id in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"] && before()._type in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"]) || (after()._id in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"] && after()._type in [\"siteSettings\", \"homePage\", \"aboutPage\", \"contactPage\"]) || (before()._type == \"project\" && !(before()._id in path(\"drafts.**\")) && !(before()._id in path(\"versions.**\"))) || (after()._type == \"project\" && !(after()._id in path(\"drafts.**\")) && !(after()._id in path(\"versions.**\")))",
     "projection": "{\"ref\": \"main\"}"
   }
 }

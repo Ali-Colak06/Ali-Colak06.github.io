@@ -9,11 +9,12 @@ interface Props {
   locale: Locale;
   title: string;
   page?: Page;
+  projectSlug?: string;
   name?: string;
   notFound?: boolean;
 }
 
-const { locale, title, page, name, notFound = false } = Astro.props;
+const { locale, title, page, projectSlug, name, notFound = false } = Astro.props;
 const shell = (page !== undefined || notFound) && name !== undefined;
 ---
 <!doctype html>
@@ -38,7 +39,7 @@ const shell = (page !== undefined || notFound) && name !== undefined;
   </head>
   <body class:list={{ 'site-page': shell, 'not-found-page': notFound }}>
     {shell ? <div class="site-shell">
-      <slot name="header">{page && <Navbar locale={locale} page={page} name={name!} />}</slot>
+      <slot name="header">{page && <Navbar locale={locale} page={page} projectSlug={projectSlug} name={name!} />}</slot>
       <main class="site-content"><slot /></main>
       <Footer locale={locale} name={name!} />
     </div> : <main><slot /></main>}

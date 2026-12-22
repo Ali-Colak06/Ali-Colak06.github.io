@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../i18n/config';
+import { localize } from '../i18n/localize';
+import type { ProjectImage } from '../lib/sanity/types';
+interface Props { image: ProjectImage; locale: Locale; sizes: string; class?: string; eager?: boolean }
+const { image, locale, sizes, class: className, eager = false } = Astro.props;
+// Sanity's image CDN resizes by query parameter and never upscales with fit=max.
+const source = (width: number) => `${image.url}?w=${width}&fit=max&auto=format`;
+---
+<img
+  class={className}
+  src={source(1200)}
+  srcset={[600, 1200, 2000].map((width) => `${source(width)} ${width}w`).join(', ')}
+  sizes={sizes}
+  width={image.width}
+  height={image.height}
+  alt={localize(image.alt, locale, 'project image alt')}
+  loading={eager ? 'eager' : 'lazy'}
+/>

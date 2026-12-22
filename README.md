@@ -1,7 +1,7 @@
 # Ali Çolak Portfolio
 
 Bu repository, yayımlanmış V0 portfolyo sitesini ve bağımsız Sanity Studio'yu içerir.
-Altı Astro sayfası yayımlanmış Sanity içeriğini ortak Navbar/footer ve çalışan
+Astro içerik sayfaları yayımlanmış Sanity içeriğini ortak Navbar/footer ve çalışan
 açık/koyu tema ile gösterir. Home/About/Contact bölümlerinin onaylı mobil ve
 masaüstü düzenleri, geçici profil placeholder'ı ve dil seçilebilir 404 uygulandı. Son erişilebilirlik
 kontrollerinin teknik teslim turu tamamlandı; sonuçlar ve sınırlar planda kayıtlıdır.
@@ -40,12 +40,15 @@ Public uygulama Astro'nun varsayılan yerel geliştirme adresinde çalışır.
 | --- | --- | --- |
 | Home | `/` | `/tr` |
 | About | `/about` | `/tr/about` |
+| Projects | `/projects` | `/tr/projects` |
+| Proje detayı | `/projects/[slug]` | `/tr/projects/[slug]` |
 | Contact | `/contact` | `/tr/contact` |
 
 Build ayrıca tek `dist/404.html` üretir. İlk açılış İngilizcedir; EN/TR kontrolü
 metinleri, dil metadata'sını ve Home hedefini değiştirir. Tema kontrolü çalışır.
 JavaScript kapalıysa İngilizce içerik ve çalışan Home bağlantısı kullanılabilir.
-`/en`, Projects, `/admin` ve public `/studio` rotaları yoktur.
+Build için Sanity'de en az bir yayımlanmış proje gerekir.
+`/en`, `/admin` ve public `/studio` rotaları yoktur.
 
 ## Kontroller
 
@@ -57,7 +60,7 @@ npm run check:routes
 npm run preview
 ```
 
-`check:routes`, build sonrasında çalışır. Yedi HTML çıktısını, dil metadata'sını,
+`check:routes`, build sonrasında çalışır. Tüm HTML çıktılarını, dil metadata'sını,
 başlıkları, içerik yapısını, CTA/iletişim bağlantılarını, eğitim tarihlerini ve
 ortak Navbar/footer çıktısını kontrol eder. Tarayıcıda CMS sorgusu veya
 framework hydration yoktur; küçük tema script'leri çalışır.

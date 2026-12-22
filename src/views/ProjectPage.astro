@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import { requireLocale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { localize, type LocalizedValue } from '../i18n/localize';
+import { routeFor } from '../i18n/routes';
+import { getSiteContent } from '../lib/sanity/content';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const locale = requireLocale(Astro.currentLocale);
+const copy = ui[locale].projects;
+const { projects, siteSettings } = await getSiteContent();
+const project = projects.find((entry) => entry.slug === slug);
+if (!project) throw new Error(`Unknown project: ${slug}`);
+
+const read = (value: LocalizedValue, field: string) => localize(value, locale, `${slug}.${field}`);
+const title = read(project.title, 'title');
+const facts = [
+  [copy.role, read(project.role, 'role')],
+  [copy.period, read(project.period, 'period')],
+  [copy.status, copy[project.status]],
+  [copy.technologies, project.technologies.map((entry) => read(entry, 'technologies')).join(', ')],
+];
+const sections = (['about', 'contribution', 'outcome'] as const).flatMap((field) => {
+  const value = project[field];
+  return value ? [{ field, paragraphs: read(value, field).trim().split(/\r?\n\s*\n/) }] : [];
+});
+---
+<BaseLayout locale={locale} title={title} page="projects" projectSlug={slug} name={siteSettings.name}>
+  <article>
+    <section class="page-section project-intro" aria-labelledby="project-heading">
+      <a class="project-link project-back" href={routeFor('projects', locale)}><span aria-hidden="true">←</span> {copy.back}</a>
+      <div class="intro-copy">
+        <h1 class="page-heading" id="project-heading">{title}</h1>
+        <p class="intro">{read(project.summary, 'summary')}</p>
+      </div>
+      {project.cover && <ProjectImage image={project.cover} locale={locale} sizes="(min-width: 1240px) 1096px, 100vw" class="project-cover" eager />}
+      <dl class="project-facts">
+        {facts.map(([label, value]) => <div class="project-fact"><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </section>
+    <div class="page-section project-body">
+      {sections.map(({ field, paragraphs }) => (
+        <section class="project-block" aria-labelledby={`project-${field}`}>
+          <h2 class="section-label" id={`project-${field}`}>{copy[field]}</h2>
+          <div class="project-text">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </section>
+      ))}
+      {project.gallery.length > 0 && (
+        <section class="project-block" aria-labelledby="project-gallery">
+          <h2 class="section-label" id="project-gallery">{copy.gallery}</h2>
+          <ul class="project-gallery" role="list">
+            {project.gallery.map((image) => <li><ProjectImage image={image} locale={locale} sizes="(min-width: 64rem) 780px, 100vw" /></li>)}
+          </ul>
+        </section>
+      )}
+      {project.links.length > 0 && (
+        <section class="project-block" aria-labelledby="project-links">
+          <h2 class="section-label" id="project-links">{copy.links}</h2>
+          <ul class="project-links" role="list">
+            {project.links.map((link) => <li><a class="project-link" href={link.url}>{read(link.label, 'links')}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

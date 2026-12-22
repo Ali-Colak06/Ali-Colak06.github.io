@@ -11,7 +11,10 @@ export const singletonTypes = new Set<string>(singletons.map(({ type }) => type)
 
 export const structure: StructureResolver = (S) => S.list()
   .title('Content')
-  .items(singletons.map(({ type, title }) => S.listItem()
-    .id(type)
-    .title(title)
-    .child(S.document().schemaType(type).documentId(type))));
+  .items([
+    ...singletons.map(({ type, title }) => S.listItem()
+      .id(type)
+      .title(title)
+      .child(S.document().schemaType(type).documentId(type))),
+    S.documentTypeListItem('project').title('Projects'),
+  ]);

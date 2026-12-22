@@ -19,13 +19,21 @@ test('webhook matches published singleton creation, update and deletion', async 
   }
 });
 
+test('webhook matches published project creation, update and deletion', async () => {
+  const value = document('project', '0f6c2a9e-generated-id');
+  assert.equal(await matches(null, value), true);
+  assert.equal(await matches(value, { ...value, updated: true }), true);
+  assert.equal(await matches(value, null), true);
+});
+
 test('webhook excludes draft, release, duplicate and unrelated documents', async () => {
   for (const value of [
     document('homePage', 'drafts.homePage'),
     document('homePage', 'versions.release.homePage'),
     document('homePage', 'duplicate-homePage'),
     document('sanity.imageAsset'),
-    document('project'),
+    document('project', 'drafts.marmara-rover'),
+    document('project', 'versions.release.marmara-rover'),
     document('unrelated', 'homePage'),
   ]) {
     assert.equal(await matches(null, value), false);

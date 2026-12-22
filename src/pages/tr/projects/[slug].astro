@@ -1,0 +1,10 @@
+---
+import ProjectPage from '../../../views/ProjectPage.astro';
+import { getSiteContent } from '../../../lib/sanity/content';
+
+export async function getStaticPaths() {
+  const { projects } = await getSiteContent();
+  return projects.map(({ slug }) => ({ params: { slug } }));
+}
+---
+<ProjectPage slug={Astro.params.slug} />

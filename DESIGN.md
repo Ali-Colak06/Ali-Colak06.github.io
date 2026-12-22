@@ -2,6 +2,20 @@
 
 ## 1. Document status
 
+### Projects pages — 2026-12-22
+
+The owner approved the page plan (structure); the measurements below are the
+implementation, approved by the owner after local review. No new colors, fonts or
+breakpoints are introduced.
+
+- List: divider-separated rows, not cards. With a cover, desktop shows a 400px
+  3:2 image beside the text; mobile stacks the image above it. No cover, no gap.
+- Detail: back link, H1, summary, optional full-width cover, a facts list, then
+  text blocks. Desktop places block headings in a 216px left column; mobile stacks.
+- Images use the existing 4px radius. Section headings reuse the 22px / 26px style.
+- Navbar has four links. At or below 22rem (352px) wide they use 14px text so the
+  Turkish labels stay separated; the 44px target height is unchanged.
+
 ### Owner-approved contrast correction — 2026-11-22
 
 Use the existing secondary text token for desktop footer text and Education
@@ -870,7 +884,7 @@ Do not substitute:
 - AI-generated portraits,
 - unrelated decorative imagery.
 
-Project imagery remains deferred until Projects is implemented.
+Project images come from Sanity; see the Projects pages rules at the top (2026-12-22).
 
 ---
 

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import { requireLocale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { localize } from '../i18n/localize';
+import { projectRoute } from '../i18n/routes';
+import { getSiteContent } from '../lib/sanity/content';
+
+const locale = requireLocale(Astro.currentLocale);
+const title = ui[locale].nav.projects;
+const copy = ui[locale].projects;
+const { projects, siteSettings } = await getSiteContent();
+---
+<BaseLayout locale={locale} title={title} page="projects" name={siteSettings.name}>
+  <section class="page-section projects-section" aria-labelledby="projects-heading">
+    <div class="intro-copy">
+      <h1 class="page-heading" id="projects-heading">{title}</h1>
+      <p class="intro">{copy.intro}</p>
+    </div>
+    <ul class="project-list" role="list">
+      {projects.map((project) => {
+        const name = localize(project.title, locale, `${project.slug}.title`);
+        return (
+          <li class:list={['project-entry', { 'has-cover': project.cover }]}>
+            {project.cover && <ProjectImage image={project.cover} locale={locale} sizes="(min-width: 64rem) 400px, 100vw" class="project-thumbnail" />}
+            <div class="project-entry-copy">
+              <h2>{name}</h2>
+              <p class="project-meta">{localize(project.period, locale, `${project.slug}.period`)} · {localize(project.role, locale, `${project.slug}.role`)}</p>
+              <p class="project-summary">{localize(project.summary, locale, `${project.slug}.summary`)}</p>
+              <a class="project-link" href={projectRoute(project.slug, locale)} aria-label={`${copy.view}: ${name}`}>{copy.view} <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</BaseLayout>

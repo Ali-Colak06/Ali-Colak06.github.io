@@ -349,6 +349,8 @@ aboutPage
 contactPage
 ```
 
+`project` is not a singleton; Studio shows it as a separate Projects list.
+
 Studio should present them as unique site sections rather than encouraging multiple page documents.
 
 Target Studio navigation concept:
@@ -663,6 +665,7 @@ siteSettings
 homePage
 aboutPage
 contactPage
+project (added 2026-12-22; live webhook update pending)
 ```
 
 Expected flow:
@@ -744,6 +747,32 @@ These are deferred, not forgotten.
 ---
 
 ## 33. Projects CMS policy
+
+**Implemented model — 2026-12-22, for the first real project (Marmara Rover).** This
+supersedes the deferral below and the Projects exclusions elsewhere in this file.
+
+Document type `project`:
+
+| Field | Type | Required |
+|---|---|---|
+| `title` | localizedString | yes |
+| `slug` | slug, lowercase kebab-case, shared by both languages | yes |
+| `order` | integer, smallest first | yes |
+| `summary` | localizedText | yes |
+| `role`, `period` | localizedString | yes |
+| `status` | `ongoing` or `completed` | yes |
+| `technologies` | array of localizedString, at least one | yes |
+| `about`, `contribution` | localizedText; a blank line separates paragraphs | yes |
+| `outcome` | localizedText | no |
+| `cover` | projectImage | no |
+| `gallery` | array of projectImage | no |
+| `links` | array of projectLink (localized label, HTTP(S) URL) | no |
+
+`projectImage` is an image with required localized alternative text. Empty
+optional fields are not rendered. A partly translated field, a duplicate slug or
+no published project stops the build. Portable Text and video are still not used.
+
+Historical policy:
 
 Do not create a speculative Project type yet.
 

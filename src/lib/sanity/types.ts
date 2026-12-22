@@ -34,9 +34,33 @@ export interface ContactPage {
   description: LocalizedValue;
 }
 
+export interface ProjectImage {
+  alt: LocalizedValue;
+  url: string;
+  width: number;
+  height: number;
+}
+
+export interface Project {
+  title: LocalizedValue;
+  slug: string;
+  summary: LocalizedValue;
+  role: LocalizedValue;
+  period: LocalizedValue;
+  status: 'ongoing' | 'completed';
+  technologies: LocalizedValue[];
+  about: LocalizedValue;
+  contribution: LocalizedValue;
+  outcome: LocalizedValue | null;
+  cover: ProjectImage | null;
+  gallery: ProjectImage[];
+  links: { label: LocalizedValue; url: string }[];
+}
+
 export interface SiteContent {
   siteSettings: SiteSettings;
   homePage: HomePage;
   aboutPage: AboutPage;
   contactPage: ContactPage;
+  projects: Project[];
 }

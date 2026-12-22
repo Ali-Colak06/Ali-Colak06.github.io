@@ -2,6 +2,21 @@
 
 ## Current authorization
 
+**Current task — 2026-12-22: Projects feature, first entry Marmara Rover.** The owner
+approved the page plan, the EN/TR copy and the visual result, then authorized publication.
+
+| Step | Status |
+| --- | --- |
+| Schema, data layer, routes, list/detail views, tests | Complete locally |
+| Owner visual review | Approved 2026-12-22 |
+| Commit and push | Authorized 2026-12-22 as the publication step |
+| Deploy Studio with the new schema | Complete 2026-12-22 |
+| Enter and publish Marmara Rover in Sanity | Complete; text only, all documents valid |
+| Extend the live webhook filter to `project` | Not authorized yet |
+
+Order matters: deploy Studio, publish the project, then push the site code. A
+build without a published project fails by design. Images and links come later.
+
 **Current task — 2026-11-22:** the owner approved deployment-roadmap M1
 (repository/publication preparation). This is distinct from Stage 1 M1 below.
 M1 preparation and the subsequently authorized bounded dependency remediation

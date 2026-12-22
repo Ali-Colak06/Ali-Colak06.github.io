@@ -380,12 +380,18 @@ Routes:
 ```text
 /             → EN Home
 /about        → EN About
+/projects     → EN Projects
+/projects/[slug]     → EN project detail
 /contact      → EN Contact
 
 /tr           → TR Home
 /tr/about     → TR About
+/tr/projects  → TR Projects
+/tr/projects/[slug]  → TR project detail
 /tr/contact   → TR Contact
 ```
+
+Project slugs come from Sanity at build time and are shared by both languages.
 
 Translated slugs are not part of V0.
 
@@ -728,7 +734,9 @@ aboutPage
 contactPage
 ```
 
-When Projects is implemented later, relevant Project types can be added.
+Projects was added on 2026-12-22: published `project` documents must also trigger a
+rebuild. The repository template and its tests include that filter; the live
+webhook must be updated separately, with owner approval.
 
 Draft edits should not trigger public rebuilds.
 
@@ -857,6 +865,9 @@ Exact environment variables should be documented when implementation begins.
 
 ## 33. Build-time content failure behavior
 
+At least one valid published project is required (2026-12-22). Publish the first project
+in Sanity before deploying the code that needs it; otherwise the build stops.
+
 A build that cannot obtain required content or otherwise fails validation should fail clearly.
 
 It should not silently deploy incomplete pages.
@@ -893,6 +904,9 @@ Examples of things that should not be added without a new requirement:
 
 ## 35. Profile image asset
 
+Project images (2026-12-22) are the exception to static repository images: they are
+uploaded in Sanity and served, resized, from its public image CDN.
+
 A profile image is now required in V0.
 
 **Storage decision locked by the owner — 2026-09-22:** use a static repository asset.
@@ -919,7 +933,6 @@ Visual placement/crop rules are owned by `DESIGN.md`.
 
 Not part of V0 architecture:
 
-- Project routes/schema,
 - custom domain configuration,
 - analytics integration,
 - authenticated users,

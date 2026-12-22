@@ -1,5 +1,5 @@
 import { localize, type LocalizedValue } from '../../i18n/localize.ts';
-import type { EducationEntry, SiteContent } from './types.ts';
+import type { EducationEntry, Project, ProjectImage, SiteContent } from './types.ts';
 
 function object(value: unknown, field: string): Record<string, unknown> {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
@@ -51,6 +51,74 @@ function educationEntry(value: unknown, index: number): EducationEntry {
   };
 }
 
+function optionalList(value: unknown, field: string): unknown[] {
+  if (value == null) return [];
+  if (!Array.isArray(value)) throw new Error(`Invalid content: ${field} must be a list.`);
+  return value;
+}
+
+function image(value: unknown, path: string): ProjectImage {
+  const source = object(value, path);
+  const dimension = (field: 'width' | 'height') => {
+    const size = source[field];
+    if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
+      throw new Error(`Invalid content: ${path}.${field} must be a positive number.`);
+    }
+    return size;
+  };
+  return {
+    alt: localized(source.alt, `${path}.alt`),
+    url: url(source.url, `${path}.url`),
+    width: dimension('width'),
+    height: dimension('height'),
+  };
+}
+
+function project(value: unknown, index: number): Project {
+  const path = `projects[${index}]`;
+  const source = object(value, path);
+  const slug = text(source.slug, `${path}.slug`);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`Invalid content: ${path}.slug must use lowercase letters, numbers and hyphens.`);
+  }
+  if (source.status !== 'ongoing' && source.status !== 'completed') {
+    throw new Error(`Invalid content: ${path}.status must be ongoing or completed.`);
+  }
+  const technologies = optionalList(source.technologies, `${path}.technologies`);
+  if (technologies.length === 0) {
+    throw new Error(`Missing required content: ${path}.technologies needs at least one entry.`);
+  }
+  return {
+    title: localized(source.title, `${path}.title`),
+    slug,
+    summary: localized(source.summary, `${path}.summary`),
+    role: localized(source.role, `${path}.role`),
+    period: localized(source.period, `${path}.period`),
+    status: source.status,
+    technologies: technologies.map((entry, item) => localized(entry, `${path}.technologies[${item}]`)),
+    about: localized(source.about, `${path}.about`),
+    contribution: localized(source.contribution, `${path}.contribution`),
+    outcome: source.outcome == null ? null : localized(source.outcome, `${path}.outcome`),
+    cover: source.cover == null ? null : image(source.cover, `${path}.cover`),
+    gallery: optionalList(source.gallery, `${path}.gallery`).map((entry, item) => image(entry, `${path}.gallery[${item}]`)),
+    links: optionalList(source.links, `${path}.links`).map((entry, item) => {
+      const link = object(entry, `${path}.links[${item}]`);
+      return { label: localized(link.label, `${path}.links[${item}].label`), url: url(link.url, `${path}.links[${item}].url`) };
+    }),
+  };
+}
+
+function projectList(value: unknown): Project[] {
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new Error('Missing required content: projects needs at least one published project.');
+  }
+  const projects = value.map(project);
+  const slugs = projects.map(({ slug }) => slug);
+  const duplicate = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
+  if (duplicate) throw new Error(`Invalid content: projects share the slug "${duplicate}".`);
+  return projects;
+}
+
 /** CMS API writes can bypass Studio rules; validate again at the build boundary. */
 export function validateSiteContent(value: unknown): SiteContent {
   const content = object(value, 'siteContent');
@@ -88,5 +156,6 @@ export function validateSiteContent(value: unknown): SiteContent {
       education: about.education.map(educationEntry),
     },
     contactPage: { description: localized(contact.description, 'contactPage.description') },
+    projects: projectList(content.projects),
   };
 }

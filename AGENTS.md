@@ -59,11 +59,11 @@ Implement approved decisions faithfully.
 
 Do not add features outside V0 unless explicitly requested.
 
+Projects was explicitly authorized on 2026-12-22; see `PROJECT_SPEC.md` section 10.
+Do not extend it (filters, categories, Home section) without a new request.
+
 In particular, do not implement:
 
-- Projects,
-- project cards,
-- project schema,
 - CV,
 - Blog,
 - Skills section,
@@ -198,7 +198,7 @@ Follow `SANITY.md`.
 
 Do not:
 
-- create speculative Project schema,
+- add speculative Project fields beyond `SANITY.md` section 33,
 - move fixed UI text into Sanity,
 - duplicate global contact values across page documents,
 - replace field-level localization with separate language documents,

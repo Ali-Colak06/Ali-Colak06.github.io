@@ -410,6 +410,13 @@ These are not forgotten requirements. They are deliberately deferred.
 
 ## 10. Projects policy
 
+**Owner decision — 2026-12-22:** the owner authorized the Projects feature with
+Marmara Rover as the first entry. The routes below, one list page and one detail
+page per project are now in scope, in both languages. Projects sits between About
+and Contact in the Navbar. Home is unchanged; filtering and categories stay out of
+scope. This supersedes the V0 postponement below and every "no Projects" line in
+the V0 scope, Navbar and completion lists of this file, which remain as history.
+
 Projects are intentionally postponed.
 
 Do not create:
@@ -453,6 +460,10 @@ but these are future scope, not V0 implementation requirements.
 ---
 
 ## 11. Current project publication policy
+
+**Owner decision — 2026-12-22:** Marmara Rover may be published as ongoing work, clearly
+labelled as such, and the owner confirmed the team has no objection. LogWise and
+Iron Man Arc Reactor Clock remain unpublished.
 
 V0 must not publish unfinished work simply to populate the portfolio.
 
@@ -537,6 +548,8 @@ The EN/TR public site is on GitHub Pages, Studio is hosted by Sanity, and
 published content automatically rebuilds the site. The owner approved the
 temporary profile placeholder and deferred the high-school education entry
 (see CONTENT.md). Implementation and deployment records are in IMPLEMENTATION_PLAN.md.
+
+**2026-12-22:** the Projects feature was approved for publication with Marmara Rover.
 
 This status does not imply complete WCAG conformance or authorization to expand
 V0. Unresolved visual decisions and deferred product features remain subject to

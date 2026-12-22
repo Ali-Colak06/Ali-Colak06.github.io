@@ -41,7 +41,7 @@ Important rules:
 └── 404
 ```
 
-Projects is not public in V0.
+Projects was added after V0; see section 11.
 
 ---
 
@@ -391,15 +391,80 @@ These are outside the current public content scope.
 
 ---
 
-# 11. Current project publication status
+# 11. Projects
 
-Do not add public portfolio copy for unfinished projects simply to fill space.
+**Approved by the owner — 2026-12-22.** This supersedes the Projects and Marmara Rover
+exclusions in sections 2 and 10. LogWise and Iron Man Arc Reactor Clock remain
+unpublished. Do not claim tested autonomous driving, and do not add metrics.
 
-Current direction:
+## 11.1 Fixed interface copy
 
-- LogWise is not part of initial public V0.
-- Iron Man Arc Reactor Clock is not part of initial public V0.
-- Marmara Rover publication is deferred until it is appropriate as a completed/ready portfolio item.
+| Item | English | Turkish |
+|---|---|---|
+| Navigation / list heading / back link | Projects | Projeler |
+| List introduction | Projects I’ve worked on and what I contributed to them. | Üzerinde çalıştığım projeler ve bu projelerdeki katkılarım. |
+| Detail link | View project | Projeyi incele |
+| Fact labels | Role, Date, Status, Technologies | Rol, Tarih, Durum, Teknolojiler |
+| Status values | Ongoing, Completed | Devam ediyor, Tamamlandı |
+| Section headings | About the project, My contribution, Outcome, Gallery, Links | Proje hakkında, Benim katkım, Sonuç, Galeri, Bağlantılar |
+
+## 11.2 Marmara Rover
+
+Slug: `marmara-rover`. Images and links will be supplied later.
+
+### English
+
+Title: Marmara Rover
+
+Summary:
+
+> I work on computer vision, embedded software and autonomous movement for competition vehicles as a member of Marmara Rover, a team based at Marmara University.
+
+- Role: Software Team Member
+- Date: 2025–2026 season – present
+- Status: Ongoing
+- Technologies: ROS2, YOLO, image segmentation, Jetson Orin Nano
+
+About the project:
+
+> Marmara Rover is a student team based at Marmara University that develops unmanned ground vehicles and rovers. The team builds vehicles for competitions such as TEKNOFEST, the European Rover Challenge (ERC) and the University Rover Challenge. I’m part of the software team and have worked on the TEKNOFEST and ERC vehicles.
+
+My contribution:
+
+> I handled most of the computer vision work, from preparing datasets to training models. I trained YOLO models to detect signs, obstacles and targets. For ERC, I also developed image segmentation models that separate classes such as soil, rocks and sky in Mars-like terrain.
+>
+> I worked with the team on the embedded software running on the vehicle’s Jetson Orin Nano. I also helped write the autonomous movement code for the TEKNOFEST and ERC vehicles. We developed all of the vehicle software with ROS2.
+
+Outcome:
+
+> The models I trained could detect and track their target objects in real-world conditions. In the 2025–2026 season, we reached the finals of the TEKNOFEST Unmanned Ground Vehicle Competition and took part at the competition site in Mardin. We’re now working towards competing again this season.
+
+### Turkish
+
+Title: Marmara Rover
+
+Summary:
+
+> Marmara Üniversitesi bünyesindeki Marmara Rover takımında, yarışma araçları için görüntü işleme, gömülü yazılım ve otonom hareket üzerinde çalışıyorum.
+
+- Role: Yazılım Birimi Üyesi
+- Date: 2025-2026 dönemi – devam ediyor
+- Status: Devam ediyor
+- Technologies: ROS2, YOLO, görüntü bölütleme, Jetson Orin Nano
+
+About the project:
+
+> Marmara Rover, Marmara Üniversitesi bünyesinde insansız kara araçları ve rover'lar geliştiren bir öğrenci takımı. Takım; TEKNOFEST, European Rover Challenge (ERC) ve University Rover Challenge gibi yarışmalar için araç üretiyor. Ben yazılım biriminde, TEKNOFEST ve ERC araçları için çalıştım.
+
+My contribution:
+
+> Görüntü işleme çalışmalarının büyük bölümünü, veri seti hazırlamadan model eğitimine kadar ben üstlendim. YOLO ile tabela, engel ve hedef tespiti yapan modeller eğittim. ERC için de Mars benzeri arazide toprak, kaya ve gökyüzü gibi sınıfları ayıran görüntü bölütleme modelleri geliştirdim.
+>
+> Ekiple birlikte, araçtaki Jetson Orin Nano üzerinde çalışan gömülü yazılımda görev aldım. TEKNOFEST ve ERC araçlarının otonom hareket kodlarının yazılmasında da çalıştım. Araç yazılımının tamamını ROS2 ile geliştirdik.
+
+Outcome:
+
+> Eğittiğim modeller, hedef nesneleri gerçek ortamda tespit ve takip edebildi. 2025-2026 döneminde TEKNOFEST İnsansız Kara Aracı Yarışması'nda finale kaldık ve Mardin'deki yarışma alanında yer aldık. Bu dönem yarışmalara yeniden katılmak için çalışıyoruz.
 
 ---
 

@@ -22,5 +22,20 @@ export function validContent(): SiteContent {
       ],
     },
     contactPage: { description: localized() },
+    projects: [
+      {
+        title: localized(), slug: 'test-one', summary: localized(), role: localized(), period: localized(),
+        status: 'ongoing', technologies: [localized(), localized()], about: localized(), contribution: localized(),
+        outcome: null, cover: null, gallery: [], links: [],
+      },
+      {
+        title: localized(), slug: 'test-two', summary: localized(), role: localized(), period: localized(),
+        status: 'completed', technologies: [localized()], about: localized(), contribution: localized(),
+        outcome: localized(),
+        cover: { alt: localized(), url: 'https://example.invalid/cover.jpg', width: 1200, height: 800 },
+        gallery: [{ alt: localized(), url: 'https://example.invalid/one.jpg', width: 800, height: 600 }],
+        links: [{ label: localized(), url: 'https://example.invalid/repo' }],
+      },
+    ],
   };
 }
